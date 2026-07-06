@@ -1,0 +1,494 @@
+#LyX 2.5 created this file. For more info see https://www.lyx.org/
+\lyxformat 643
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass report
+\begin_preamble
+\usepackage{booktabs}
+\end_preamble
+\use_default_options false
+\maintain_unincluded_children no
+\language croatian
+\language_package default
+\inputencoding utf8
+\fontencoding auto
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\paperfontsize 12
+\spacing single
+\use_hyperref false
+\papersize a4
+\use_geometry true
+\use_package amsmath 2
+\use_package amssymb 2
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\crossref_package refstyle
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\backgroundcolor none
+\fontcolor none
+\notefontcolor lightgray
+\boxbgcolor red
+\table_border_color default
+\table_odd_row_color default
+\table_even_row_color default
+\table_alt_row_colors_start 1
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 3
+\tocdepth 2
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style polish
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tablestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content true
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\docbook_mathml_version 0
+\end_header
+
+\begin_body
+
+\begin_layout Title
+Complex SE Plugin - Tehnička dokumentacija
+\end_layout
+
+\begin_layout Author
+\align center
+Nejra Tunović
+\end_layout
+
+\begin_layout Date
+\align center
+Juli 2026,
+ Sarajevo
+\end_layout
+
+\begin_layout Chapter
+Namjena dokumenta
+\end_layout
+
+\begin_layout Standard
+Ovaj dokument opisuje instalaciju,
+ konfiguraciju,
+ način korištenja i osnovnu strukturu plugina Complex SE Plugin.
+ Dokumentacija je namijenjena korisniku koji želi pokrenuti plugin u dTwin okruženju,
+ generisati model estimacije stanja iz MATPOWER fajla i provjeriti dobijene rezultate.
+\end_layout
+
+\begin_layout Chapter
+Opis plugina
+\end_layout
+
+\begin_layout Standard
+Complex SE Plugin je dTwin plugin za pripremu modela estimacije stanja elektroenergetskog sistema u kompleksnim koordinatama.
+ Ulaz je MATPOWER .m fajl,
+ a izlaz je .dmodl model koji se učitava i rješava u dTwin model solveru.
+\end_layout
+
+\begin_layout Standard
+Plugin parsira MATPOWER podatke,
+ interno računa tokove snaga,
+ generise sintetička mjerenja i formira WLS model estimacije stanja.
+ Za velike mreže koristi se sažet numerički profil sa minimalnim dTwin izlazom,
+ kako bi se izbjeglo preopterecenje solvera i GUI tabele velikim brojem pomoćnih parametara.
+\end_layout
+
+\begin_layout Standard
+Formulacija prati hibridni pristup estimaciji stanja u kompleksnim varijablama:
+ stanje sistema je kompleksni vektor napona,
+ a mjerenja se izrazavaju preko napona i njihovih konjugata.
+ Tezinska matrica W koristi relativne težine mjerenja,
+ dok se devijacije koriste za generisanje sintetičkog šuma.
+\end_layout
+
+\begin_layout Chapter
+Struktura projekta
+\end_layout
+
+\begin_layout Standard
+Projekt se nalazi u folderu SEPlugin.
+ Najvazniji dijelovi su:
+\end_layout
+
+\begin_layout Itemize
+src/SEPlugin.cpp - glavna implementacija parsiranja,
+ PF proracuna,
+ generisanja mjerenja i .dmodl modela.
+\end_layout
+
+\begin_layout Itemize
+src/ViewConv.h - GUI dio za izbor ulaznog .m fajla,
+ izlaznog .dmodl fajla,
+ dugmad Info i Convert,
+ status i progress bar.
+\end_layout
+
+\begin_layout Itemize
+src/ViewOptions.h - GUI opcije za iteracije,
+ toleranciju,
+ devijacije,
+ težine i omjer uključenih mjerenja.
+\end_layout
+
+\begin_layout Itemize
+config.xml - konfiguracija PF i SE dijela,
+ uključujuci težine,
+ devijacije,
+ PMU parametre i opcije mjerenja.
+\end_layout
+
+\begin_layout Itemize
+CMakeLists.txt i SEPlugin.cmake - CMake konfiguracija plugina i linkanje natID biblioteka.
+\end_layout
+
+\begin_layout Itemize
+Folder results/ je predviđen za izlazne rezultate (.dmodl) i pomoćne fajlove koji nastaju tokom testiranja.
+\end_layout
+
+\begin_layout Chapter
+Zahtjevi
+\end_layout
+
+\begin_layout Itemize
+Instaliran dTwin i odgovarajuce natID okruzenje.
+\end_layout
+
+\begin_layout Itemize
+Folder natID.SDK u korisničkom HOME direktoriju.
+\end_layout
+
+\begin_layout Itemize
+CMake verzija 3.18 ili novija.
+\end_layout
+
+\begin_layout Itemize
+C++ kompajler podrzan od natID SDK-a,
+ npr.
+ Visual Studio na Windowsu ili odgovarajuci C++ toolchain na Linux/macOS sistemu.
+\end_layout
+
+\begin_layout Itemize
+MATPOWER .m fajlovi kao ulazni testni slucajevi.
+\end_layout
+
+\begin_layout Chapter
+Build i instalacija
+\end_layout
+
+\begin_layout Section
+CMake konfiguracija
+\end_layout
+
+\begin_layout Standard
+CMakeLists.txt postavlja HOME_ROOT na osnovu korisničkog profila i zatim uključuje natID CMake module.
+ U projektu se eksplicitno ukljucuju natGUI,
+ DataProvider i MatrixLib moduli.
+\end_layout
+
+\begin_layout LyX-Code
+include(${NATID_SDK_ROOT}/DevEnv/natGUI.cmake)
+\end_layout
+
+\begin_layout LyX-Code
+include(${NATID_SDK_ROOT}/DevEnv/DataProvider.cmake)
+\end_layout
+
+\begin_layout LyX-Code
+include(${NATID_SDK_ROOT}/DevEnv/MatrixLib.cmake)
+\end_layout
+
+\begin_layout Section
+Preporučeni build koraci
+\end_layout
+
+\begin_layout LyX-Code
+cd C:/Users/Korisnik/natID.Examples/dTwin/Plugin/SEPlugin
+\end_layout
+
+\begin_layout LyX-Code
+cmake -S .
+ -B build
+\end_layout
+
+\begin_layout LyX-Code
+cmake --build build --config Release
+\end_layout
+
+\begin_layout Section
+Napomena za Windows instalaciju
+\end_layout
+
+\begin_layout Standard
+Na Windows sistemu se nakon uspješnog builda dobija dinamička biblioteka plugina,
+ odnosno fajl SEPlugin.dll.
+ Da bi dTwin učitao plugin i prikazao ga u padajućem meniju Import,
+ potrebno je kopirati generisani SEPlugin.dll u korisnički dTwin plugin direktorij:
+\end_layout
+
+\begin_layout LyX-Code
+Home/ba.natID/dTwin/plugins
+\end_layout
+
+\begin_layout Standard
+Nakon toga,
+ pri sljedećem pokretanju dTwin aplikacije,
+ Complex SE Plugin se pojavljuje u meniju Import i može se koristiti za konverziju MATPOWER .m fajlova u .dmodl modele.
+\end_layout
+
+\begin_layout Section
+Napomena za Linux instalaciju
+\end_layout
+
+\begin_layout Standard
+Na Linux sistemu ovaj dodatni korak ručnog kopiranja nije potreban,
+ jer se plugin učitava kroz odgovarajuću build/instalacionu strukturu projekta.
+ Zbog toga je dovoljno da projekat bude ispravno konfigurisan prema putanji Home/natID.SDK i da se build izvrši u skladu sa lokalnim natID okruženjem.
+\end_layout
+
+\begin_layout Chapter
+Korištenje GUI-a
+\end_layout
+
+\begin_layout Section
+Converter tab
+\end_layout
+
+\begin_layout Itemize
+U polju In File Name izabrati MATPOWER .m fajl.
+\end_layout
+
+\begin_layout Itemize
+U polju Out File Name izabrati naziv i lokaciju izlaznog .dmodl fajla.
+\end_layout
+
+\begin_layout Itemize
+Pritisnuti Info za prikaz osnovnih informacija o mreži:
+ broj čvorova,
+ broj grana,
+ broj generatora,
+ slack cvor i tip mjerenja.
+\end_layout
+
+\begin_layout Itemize
+Pritisnuti Convert za generisanje modela.
+\end_layout
+
+\begin_layout Itemize
+Nakon uspjesne konverzije status prikazuje Model generated,
+ a izlazni .dmodl se automatski otvora u dTwin-u.
+\end_layout
+
+\begin_layout Standard
+Info dugme ne pokreće konverziju.
+ Ono služi samo za brzu provjeru ulaznog fajla.
+ Convert pokreće parsiranje,
+ PF proračun,
+ generisanje mjerenja i zapis .dmodl modela.
+\end_layout
+
+\begin_layout Chapter
+Options tab
+\end_layout
+
+\begin_layout Standard
+Options tab sadrži numeričke i mjerne parametre estimacije stanja.
+ Najvažnije opcije su:
+\end_layout
+
+\begin_layout Itemize
+maxIter - maksimalan broj iteracija estimacije stanja.
+\end_layout
+
+\begin_layout Itemize
+tolerance - tolerancija za kriterij konvergencije.
+\end_layout
+
+\begin_layout Itemize
+sigma_PQ - devijacija za injekcije aktivne i reaktivne snage.
+\end_layout
+
+\begin_layout Itemize
+sigma_flow - devijacija za tokove snaga po granama.
+\end_layout
+
+\begin_layout Itemize
+sigma_V - devijacija za mjerenja modula napona.
+\end_layout
+
+\begin_layout Itemize
+w_PQ - relativna WLS težina za injekcije snage.
+\end_layout
+
+\begin_layout Itemize
+w_flow - relativna WLS težina za tokove po granama.
+\end_layout
+
+\begin_layout Itemize
+w_V - relativna WLS težina za naponska mjerenja.
+\end_layout
+
+\begin_layout Itemize
+w_zeroInj - težina za pseudo-mjerenja nulte injekcije.
+\end_layout
+
+\begin_layout Itemize
+meas_V,
+ meas_PQ i meas_flow - omjer uključenih naponskih,
+ injekcionih i granskih mjerenja.
+\end_layout
+
+\begin_layout Standard
+Devijacije se koriste za generisanje šuma sintetičkih mjerenja,
+ dok težine ulaze u WLS funkciju cilja.
+ 
+\end_layout
+
+\begin_layout Chapter
+Ulazni podaci
+\end_layout
+
+\begin_layout Standard
+Ulazni fajl mora biti MATPOWER .m slucaj sa definisanim strukturama mpc.baseMVA,
+ mpc.bus,
+ mpc.gen i mpc.branch.
+ Plugin koristi ove podatke za formiranje mreže,
+ proračun tokova snaga i generisanje mjerenja.
+\end_layout
+
+\begin_layout Standard
+MATPOWER fajlovi ne sadrže direktno mjerenja estimacije stanja.
+ Zato plugin prvo računa referentno stanje preko PF proračuna,
+ zatim iz tog stanja generiše sintetička SCADA i PMU mjerenja.
+ Na taj način se dobija konzistentan testni skup mjerenja za estimaciju stanja.
+\end_layout
+
+\begin_layout Chapter
+Izlazni fajlovi i rezultati
+\end_layout
+
+\begin_layout Itemize
+se_iterations - broj iteracija estimacije stanja.
+\end_layout
+
+\begin_layout Itemize
+sigma_u2 - srednja kvadratna greška procijenjenog vektora napona u odnosu na referentno stanje.
+\end_layout
+
+\begin_layout Itemize
+ksi_z - indeks kvaliteta estimacije mjerenja,
+ tj.
+ odnos greške procijenjenih mjerenja i greške ulaznih zašumljenih mjerenja.
+\end_layout
+
+\begin_layout Itemize
+r_norm2 - norma reziduala mjerenja na kraju postupka.
+\end_layout
+
+\begin_layout Standard
+U dTwin Res tabeli za velike mreže nije praktično prikazivati napone svih čvorova i sve pomoćne parametre,
+ jer to može preopteretiti GUI.
+ Zato se za velike mreže prikazuju sažeti parametri koji su dovoljni za provjeru kvaliteta estimacije.
+\end_layout
+
+\begin_layout Chapter
+Testiranje
+\end_layout
+
+\begin_layout Itemize
+case5 - mali testni sistem za brzu provjeru GUI-a i osnovnog toka konverzije.
+\end_layout
+
+\begin_layout Itemize
+case14 - standardni IEEE sistem za provjeru WLS modela.
+\end_layout
+
+\begin_layout Itemize
+case118 - srednja mreža za provjeru stabilnosti i većeg broja mjerenja.
+\end_layout
+
+\begin_layout Itemize
+case300 - veća IEEE mreža za provjeru sparse/dense pristupa i performansi.
+\end_layout
+
+\begin_layout Itemize
+case9241pegase - velika PEGASE mreža za provjeru skalabilnosti i velikog sistema.
+\end_layout
+
+\begin_layout Standard
+Za svaki test treba provjeriti da se MATPOWER fajl moze ucitati,
+ da se Info prikaz ispravno popuni,
+ da Convert zavrsi sa statusom Model generated,
+ da se .dmodl fajl otvara u dTwin-u i da solve ne prijavljuje greške solvera.
+\end_layout
+
+\begin_layout Chapter
+Tipične greške i dijagnostika
+\end_layout
+
+\begin_layout Itemize
+Ako se pojavi Hit max iteration limit,
+ povecati maxIter ili provjeriti da li su težine i mjerenja konzistentni za dati sistem.
+\end_layout
+
+\begin_layout Itemize
+Ako se plugin ne učitava,
+ provjeriti da li su build konfiguracija,
+ natID.SDK putanja i plugin resursi dostupni dTwin-u.
+\end_layout
+
+\begin_layout Itemize
+Ako GUI ostane blokiran na velikoj mreži,
+ provjeriti progress status i da li je konverzija završena ili solver jos obrađuje veliki model.
+\end_layout
+
+\end_body
+\end_document

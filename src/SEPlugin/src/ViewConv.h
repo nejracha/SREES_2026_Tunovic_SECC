@@ -1,0 +1,335 @@
+#pragma once
+#include <gui/View.h>
+#include <stdexcept>
+#include <gui/Label.h>
+#include <gui/Button.h>
+#include <gui/LineEdit.h>
+#include <gui/TextEdit.h>
+#include <gui/ProgressIndicator.h>
+#include <gui/HorizontalLayout.h>
+#include <gui/GridLayout.h>
+#include <gui/GridComposer.h>
+#include <gui/Thread.h>
+#include <fo/FileOperations.h>
+#include <gui/FileDialog.h>
+#include "ViewOptions.h"
+#ifdef MU_WINDOWS
+#include <windows.h>
+#endif
+#include <cstdio>
+#include <cstdarg>
+#include <string>
+#include <sstream>
+#include <thread>
+
+static void vcLog(const char* fmt, ...)
+{
+    char buf[512];
+    va_list args;
+    va_start(args, fmt);
+    vsnprintf(buf, sizeof(buf), fmt, args);
+    va_end(args);
+#ifdef MU_WINDOWS
+    OutputDebugStringA("[ViewConv] ");
+    OutputDebugStringA(buf);
+    OutputDebugStringA("\n");
+#else
+    fprintf(stderr, "[ViewConv] %s\n", buf);
+#endif
+}
+
+class ViewConv : public gui::View
+{
+private:
+protected:
+    sc::IPlugin*          _pIPlugin;
+    sc::IPlugin::CallBack _onComplete;
+    ViewOptions*          _pViewOptions = nullptr;
+
+    gui::Label    _lblFnIn;
+    gui::LineEdit _editFnIn;
+    gui::Label    _lblFnOut;
+    gui::LineEdit _editFnOut;
+    gui::Label    _lblStatus;
+    gui::LineEdit _editStatus;
+    gui::Label    _lblProgress;
+    gui::ProgressIndicator _progress;
+    gui::Button   _btnSelectInFn;
+    gui::Button   _btnSelectOutFn;
+    gui::TextEdit _te;
+    gui::Button   _btnInfo;
+    gui::Button   _btnConvert;
+
+    gui::HorizontalLayout _hlButtons;
+    gui::GridLayout       _gl;
+
+    td::UINT4 _wndID;
+    bool _isConverting = false;
+
+protected:
+    void setProgress(double value, const char* text)
+    {
+        if (value < 0.0)
+            value = 0.0;
+        if (value > 1.0)
+            value = 1.0;
+
+        _progress.setValue(value);
+        td::String msg;
+        msg.format("%s %.0f%%", text, 100.0 * value);
+        _editStatus = msg;
+    }
+
+    static int countMatrixRows(const std::string& content, const char* marker)
+    {
+        const size_t start = content.find(marker);
+        if (start == std::string::npos)
+            return 0;
+        const size_t open = content.find('[', start);
+        const size_t close = content.find("];", open == std::string::npos ? start : open);
+        if (open == std::string::npos || close == std::string::npos || close <= open)
+            return 0;
+
+        int rows = 0;
+        std::string block = content.substr(open + 1, close - open - 1);
+        std::stringstream ss(block);
+        std::string line;
+        while (std::getline(ss, line))
+        {
+            const size_t comment = line.find('%');
+            if (comment != std::string::npos)
+                line = line.substr(0, comment);
+            const bool hasDigit = line.find_first_of("0123456789-+") != std::string::npos;
+            if (hasDigit)
+                ++rows;
+        }
+        return rows;
+    }
+
+    static int findSlackBus(const std::string& content)
+    {
+        const size_t start = content.find("mpc.bus");
+        if (start == std::string::npos)
+            return 0;
+        const size_t open = content.find('[', start);
+        const size_t close = content.find("];", open == std::string::npos ? start : open);
+        if (open == std::string::npos || close == std::string::npos || close <= open)
+            return 0;
+
+        std::string block = content.substr(open + 1, close - open - 1);
+        std::stringstream ss(block);
+        std::string line;
+        while (std::getline(ss, line))
+        {
+            const size_t comment = line.find('%');
+            if (comment != std::string::npos)
+                line = line.substr(0, comment);
+            std::stringstream ls(line);
+            int bus = 0;
+            int type = 0;
+            if (ls >> bus >> type)
+            {
+                if (type == 3)
+                    return bus;
+            }
+        }
+        return 0;
+    }
+
+    static td::String buildNetworkInfoText(const td::String& fileName)
+    {
+        td::String contentTd;
+        if (!fo::loadBinaryFile(fileName, contentTd))
+            return "Network info unavailable: cannot read input file.";
+
+        const std::string content = contentTd.c_str();
+        const int nBus = countMatrixRows(content, "mpc.bus");
+        const int nGen = countMatrixRows(content, "mpc.gen");
+        const int nBranch = countMatrixRows(content, "mpc.branch");
+        const int slack = findSlackBus(content);
+
+        std::ostringstream os;
+        os << "Network info\n";
+        os << "Buses: " << nBus << "\n";
+        os << "Branches: " << nBranch << "\n";
+        os << "Generators: " << nGen << "\n";
+        os << "Slack bus: " << (slack > 0 ? std::to_string(slack) : std::string("not found")) << "\n";
+        os << "Measurements: SCADA";
+        if (nBus >= 100)
+            os << " + PMU (hybrid profile generated by plugin)";
+        else
+            os << " (generated by plugin)";
+        return td::String(os.str().c_str());
+    }
+
+    void handleUserActions()
+    {
+        _btnInfo.onClick([this]{
+            td::String fileName = _editFnIn.getText();
+            if (!fo::fileExists(fileName))
+            {
+                _editStatus = "ERROR! File doesn't exist!";
+                return;
+            }
+            _editStatus = "INFO! Input file summary.";
+            _te.setText(buildNetworkInfoText(fileName));
+        });
+
+        // Select input .m file
+        _btnSelectInFn.onClick([this]{
+            gui::OpenFileDialog::show(this, "Open MATPOWER .m file", "*.m",
+                _wndID + 1000, [this](gui::FileDialog* pDlg)
+            {
+                if (pDlg->getStatus() == gui::FileDialog::Status::OK)
+                {
+                    td::String fileName = pDlg->getFileName();
+                    if (fileName.isEmpty())
+                        return;
+                    _editFnIn = fileName;
+                    // Auto-set output next to input file
+                    td::String outFn = fo::replaceFileExtension<false>(fileName, "_SE.dmodl");
+                    _editFnOut = outFn;
+                    _editStatus = "Input file selected. Press Info for network summary or Convert to generate model.";
+                    _progress.setValue(0.0);
+                    _te.setText("");
+                    _editFnIn.setFocus();
+                }
+            });
+        });
+
+        // Select output .dmodl file (Save dialog — can pick any path/name)
+        _btnSelectOutFn.onClick([this]{
+            gui::SaveFileDialog::show(this, "Save output .dmodl", "*.dmodl",
+                _wndID + 2000, [this](gui::FileDialog* pDlg)
+            {
+                if (pDlg->getStatus() == gui::FileDialog::Status::OK)
+                {
+                    td::String fileName = pDlg->getFileName();
+                    if (fileName.isEmpty())
+                        return;
+                    _editFnOut = fileName;
+                    _editFnOut.setFocus();
+                }
+            });
+        });
+
+        _btnConvert.onClick([this]{
+            if (_isConverting)
+            {
+                _editStatus = "Conversion already running";
+                return;
+            }
+
+            td::String inputFileName = _editFnIn.getText();
+            if (inputFileName.isEmpty())
+            {
+                _editStatus = "ERROR! Empty input file name";
+                return;
+            }
+            if (!fo::fileExists(inputFileName))
+            {
+                _editStatus = "ERROR! Input file doesn't exist";
+                return;
+            }
+            td::String outFileName = _editFnOut.getText();
+            if (outFileName.isEmpty())
+            {
+                _editStatus = "ERROR! Empty output file name";
+                return;
+            }
+            td::String resultFileName;
+            if (!_pViewOptions)
+            {
+                _editStatus = "ERROR! Options not set";
+                return;
+            }
+
+            const auto options = _pViewOptions->getOptions();
+            sc::IPlugin* pPlugin = _pIPlugin;
+            _isConverting = true;
+            _btnConvert.disable();
+            setProgress(0.02, "Starting conversion");
+            auto progress = [this](double value) {
+                gui::thread::asyncExecInMainThread([this, value]() {
+                    setProgress(value, "Converting");
+                });
+            };
+
+            std::thread([this, pPlugin, inputFileName, outFileName, resultFileName, options, progress]() {
+                td::String workerStatus;
+                const bool ok = createModel(inputFileName, outFileName, resultFileName, pPlugin, options, workerStatus, progress);
+
+                gui::thread::asyncExecInMainThread([this, pPlugin, ok, workerStatus]() {
+                    _isConverting = false;
+                    _btnConvert.enable();
+                    if (!ok)
+                    {
+                        setProgress(0.0, "Conversion failed");
+                        _editStatus = workerStatus;
+                        return;
+                    }
+
+                    setProgress(1.0, "Model generated");
+                    _editStatus = "Model generated";
+                    vcLog("createModel OK - calling _onComplete...");
+                    _onComplete(pPlugin);
+                    vcLog("_onComplete OK - plugin window remains open");
+                });
+            }).detach();
+        });
+    }
+
+    ViewConv() = delete;
+
+public:
+    ViewConv(sc::IPlugin* pIPlugin, const sc::IPlugin::CallBack& onComplete)
+    : _pIPlugin(pIPlugin)
+    , _onComplete(onComplete)
+    , _lblFnIn("In File Name:")
+    , _lblFnOut("Out File Name:")
+    , _lblStatus("Status:")
+    , _lblProgress("Progress:")
+    , _progress("Complex SE model", gui::DataCtrl::Orientation::Horizontal, true)
+    , _btnSelectInFn("...")
+    , _btnSelectOutFn("...")
+    , _btnInfo("Info")
+    , _btnConvert("Convert")
+    , _hlButtons(4)
+    , _gl(6, 4)
+    , _wndID(0)
+    {
+        assert(_pIPlugin);
+        _editStatus.setAsReadOnly();
+        _te.setAsReadOnly();
+        _btnInfo.setAsDefault();
+        _btnConvert.setType(gui::Button::Type::Constructive);
+
+        gui::GridComposer gc(_gl);
+        gc.appendRow(_lblFnIn)  << _editFnIn  << _btnSelectInFn;
+        gc.appendRow(_lblFnOut) << _editFnOut << _btnSelectOutFn;
+        gc.appendRow(_lblStatus); gc.appendCol(_editStatus, 0);
+        _progress.setValue(0.0);
+        gc.appendRow(_lblProgress); gc.appendCol(_progress, 0);
+        gc.appendRow(_te, 0);
+        _hlButtons.appendSpacer() << _btnInfo << _btnConvert;
+        gc.appendRow(_hlButtons, 0);
+
+        setLayout(&_gl);
+        handleUserActions();
+    }
+
+    void setOptions(ViewOptions* pViewOptions)
+    {
+        _pViewOptions = pViewOptions;
+    }
+
+    void setWndID(td::UINT4 wndID)
+    {
+        _wndID = wndID;
+    }
+
+    td::String getOutFileName() const
+    {
+        return _editFnOut.getText();
+    }
+};

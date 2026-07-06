@@ -1,0 +1,2604 @@
+#LyX 2.5 created this file. For more info see https://www.lyx.org/
+\lyxformat 643
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass report
+\begin_preamble
+
+
+% ===================== PAKETI =====================
+\PassOptionsToPackage{croatian}{babel}
+\usepackage{babel}
+% ako babel nema 'bosnian', 'croatian' daje ispravne prijevode za dane/mjesece
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{fancyhdr}
+
+
+
+
+
+% ===================== IZGLED KODA (listings) =====================
+
+
+
+
+
+\lstdefinestyle{cppstyle}{
+    backgroundcolor=,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\bfseries,
+    commentstyle=\itshape,
+    stringstyle=,
+    numbers=left,
+    numberstyle=\tiny,
+    stepnumber=1,
+    numbersep=8pt,
+    breaklines=true,
+    breakatwhitespace=false,
+    showstringspaces=false,
+    frame=single,
+    tabsize=4,
+    language=C++
+}
+\lstdefinestyle{xmlstyle}{
+    backgroundcolor=,
+    basicstyle=\ttfamily\footnotesize,
+    numbers=left,
+    numberstyle=\tiny,
+    breaklines=true,
+    frame=single,
+    tabsize=2,
+    language=XML
+}
+\lstset{style=cppstyle}
+
+% ===================== ZAGLAVLJE/PODNOŽJE =====================
+
+\fancyhf{}
+\fancyhead[L]{\leftmark}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+
+
+% ===================== PODACI ZA NASLOVNU STRANU =====================
+% Ovdje mijenjaš osnovne podatke; naslovna strana je definisana ručno ispod
+\newcommand{\imeUniverziteta}{Univerzitet u Sarajevu}
+\newcommand{\imeFakulteta}{Elektrotehnički fakultet}
+\newcommand{\imePredmeta}{Predmet: {Strukture i režimi rada elektroenergetskih sistema}} 
+\newcommand{\studijskaGodina}{Studijska godina: 2025/26.}
+\newcommand{\naslovDokumenta}{Statička estimacija stanja u kompleksnim koordinatama}
+\newcommand{\podnaslovDokumenta}{Dokumentacija plugina za konverziju MATPOWER modela u WLS model estimacije stanja}
+\newcommand{\imeStudenta}{Nejra Tunović} 
+\newcommand{\brojIndeksa}{19178}       
+\newcommand{\datumIzvjestaja}{Juli 2026, Sarajevo}
+\end_preamble
+\use_default_options false
+\begin_modules
+enumitem
+\end_modules
+\maintain_unincluded_children no
+\language croatian
+\language_package default
+\inputencoding utf8
+\fontencoding T1
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\paperfontsize 12
+\spacing single
+\use_hyperref true
+\pdf_title "Dokumentacija - State Estimation Plugin"
+\pdf_bookmarks false
+\pdf_bookmarksnumbered false
+\pdf_bookmarksopen false
+\pdf_bookmarksopenlevel 1
+\pdf_breaklinks false
+\pdf_pdfborder false
+\pdf_colorlinks true
+\pdf_backref false
+\pdf_pdfusetitle false
+\pdf_quoted_options "linkcolor=black,citecolor=black,urlcolor=blue"
+\papersize a4
+\use_geometry true
+\use_package amsmath 2
+\use_package amssymb 2
+\use_package cancel 0
+\use_package esint 1
+\use_package mathdots 0
+\use_package mathtools 0
+\use_package mhchem 0
+\use_package stackrel 0
+\use_package stmaryrd 0
+\use_package undertilde 0
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\crossref_package prettyref
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\customcolor codebg f2f2f2
+\customcolor codeblue 000099
+\customcolor codegray 7f7f7f
+\customcolor codegreen 007f00
+\backgroundcolor none
+\fontcolor codegray
+\notefontcolor lightgray
+\boxbgcolor red
+\table_border_color default
+\table_odd_row_color default
+\table_even_row_color default
+\table_alt_row_colors_start 1
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style polish
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle fancy
+\tablestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content true
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\docbook_mathml_version 0
+\end_header
+
+\begin_body
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename ../../../Downloads/ComplexSE_Izvjestaj/images/etf_logo.png
+	width 16cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+Univerzitet u Sarajevu
+\end_layout
+
+\begin_layout Standard
+\align center
+Elektrotehnički fakultet
+\end_layout
+
+\begin_layout Standard
+\align center
+Predmet:
+ Strukture i režimi rada elektroenergetskih sistema
+\end_layout
+
+\begin_layout Standard
+\align center
+Studijska godina:
+ 2025/26.
+\end_layout
+
+\begin_layout Title
+Statička estimacija stanja u kompleksnim koordinatama
+\end_layout
+
+\begin_layout Standard
+\align center
+Izvještaj o pluginu za konverziju MATPOWER modela u dTwin WLS model
+\end_layout
+
+\begin_layout Author
+\align center
+Nejra Tunović
+\end_layout
+
+\begin_layout Standard
+\align center
+Broj indeksa:
+ 19178
+\end_layout
+
+\begin_layout Date
+\align center
+Juli 2026,
+ Sarajevo
+\end_layout
+
+\begin_layout Chapter
+Uvod
+\end_layout
+
+\begin_layout Standard
+
+\end_layout
+
+\begin_layout Section
+Motivacija
+\end_layout
+
+\begin_layout Standard
+Estimacija stanja (
+\emph on
+State Estimation
+\emph default
+,
+ SE) predstavlja ključnu funkciju u nadzoru elektroenergetskih sistema (EMS/SCADA),
+ jer omogućava dobijanje pouzdane slike stanja mreže (napona i faznih uglova) na osnovu raspoloživih,
+ često redundantnih i zašumljenih mjerenja.
+ Za razliku od klasičnih pristupa koji stanje mreže predstavljaju preko realnih promjenljivih (polarne koordinate 
+\begin_inset Formula $V,\delta$
+\end_inset
+
+ ili pravougaone koordinate 
+\begin_inset Formula $e,f$
+\end_inset
+
+),
+ u ovom projektu je implementiran pristup u 
+\series bold
+kompleksnim koordinatama
+\series default
+,
+ gdje se napon čvora tretira kao kompleksna promjenljiva 
+\begin_inset Formula $v$
+\end_inset
+
+ i njen konjugat 
+\begin_inset Formula $\bar{v}$
+\end_inset
+
+ kao (formalno) nezavisna promjenljiva.
+ Ovakva formulacija pojednostavljuje zapis jednačina snage i admitanse,
+ te omogućava direktnu primjenu WLS (
+\emph on
+Weighted Least Squares
+\emph default
+) metode koja radi nad kompleksnim domenom.
+ 
+\begin_inset Newline newline
+\end_inset
+
+ Problem sa ovakvim pristupom je što se realna mjerna funkcija (npr.
+ aktivna snaga 
+\begin_inset Formula $P_{i}$
+\end_inset
+
+),
+ posmatrana kao funkcija kompleksnog napona 
+\begin_inset Formula $v$
+\end_inset
+
+,
+ ne može izraziti isključivo preko 
+\begin_inset Formula $v$
+\end_inset
+
+ – neophodno je koristiti i njegov konjugat 
+\begin_inset Formula $\bar{v}$
+\end_inset
+
+.
+ Zbog toga funkcija 
+\begin_inset Formula $P_{i}(v)$
+\end_inset
+
+ nije analitička (holomorfna) u 
+\begin_inset Formula $v$
+\end_inset
+
+:
+ ne zadovoljava Cauchy-Riemannove uslove,
+ pa se ne može razviti u Taylorov red po 
+\begin_inset Formula $v$
+\end_inset
+
+ samostalno,
+ što onemogućava direktnu primjenu standardnog kompleksnog računa na linearizaciju WLS problema.
+ Ovaj problem rješava 
+\series bold
+Wirtingerov račun
+\series default
+ (
+\emph on
+Wirtinger calculus
+\emph default
+) 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "wirtinger1927"
+literal "false"
+
+\end_inset
+
+,
+ koji tretira 
+\begin_inset Formula $v$
+\end_inset
+
+ i 
+\begin_inset Formula $\bar{v}$
+\end_inset
+
+ kao formalno nezavisne promjenljive i definiše parcijalne izvode
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial f}{\partial v}=\frac{1}{2}\left(\frac{\partial f}{\partial v^{re}}-i\,\frac{\partial f}{\partial v^{im}}\right)\label{wirtinger1}
+\end{equation}
+
+\end_inset
+
+
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial f}{\partial\bar{v}}=\frac{1}{2}\left(\frac{\partial f}{\partial v^{re}}+i\,\frac{\partial f}{\partial v^{im}}\right)\label{wirtinger2}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+čime se omogućava kompleksni Taylorov razvoj oblika
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+f(v+\Delta v,\bar{v}+\Delta\bar{v})\approx f(v,\bar{v})+\frac{\partial f}{\partial v}\Delta v+\frac{\partial f}{\partial\bar{v}}\Delta\bar{v}.\label{taylor_complex}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Na ovom rezultatu se zasniva generalizacija Gauss-Newton metode i WLS estimacije stanja iz realnog u kompleksni domen,
+ kako je pokazano u 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "dzafic2018hybrid"
+literal "false"
+
+\end_inset
+
+,
+ a što predstavlja teorijsku osnovu implementacije opisane u ovom dokumentu.
+\end_layout
+
+\begin_layout Section
+Cilj projekta
+\end_layout
+
+\begin_layout Standard
+Cilj projekta je razvoj plugina 
+\family typewriter
+Complex SE Plugin
+\family default
+ za dTwin/natID okruženje.
+ Plugin treba da omogući:
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Argument 1
+status collapsed
+
+\begin_layout Plain Layout
+leftmargin=1.2cm
+\end_layout
+
+\end_inset
+
+učitavanje mrežnih podataka iz MATPOWER 
+\family typewriter
+.m
+\family default
+ fajlova,
+ 
+\end_layout
+
+\begin_layout Itemize
+proračun tokova snaga u C++ kodu,
+ 
+\end_layout
+
+\begin_layout Itemize
+generisanje sintetičkih SCADA i PMU mjerenja na osnovu rezultata toka snaga,
+ 
+\end_layout
+
+\begin_layout Itemize
+formiranje WLS modela estimacije stanja u kompleksnom domenu,
+ 
+\end_layout
+
+\begin_layout Itemize
+zapis modela u 
+\family typewriter
+.dmodl
+\family default
+ format koji se može učitati i riješiti u dTwin/modelSolver okruženju,
+ 
+\end_layout
+
+\begin_layout Itemize
+korištenje natID biblioteka,
+ posebno natGUI za grafički interfejs i natID dense/sparse matrica za numerički dio.
+ 
+\end_layout
+
+\begin_layout Section
+Osnovna ideja rješenja
+\end_layout
+
+\begin_layout Standard
+MATPOWER fajl ne sadrži direktna mjerenja za estimaciju stanja.
+ On sadrži topologiju mreže,
+ parametre grana,
+ potrošnje,
+ generatore i početne vrijednosti napona.
+ Zbog toga se u projektu prvo iz MATPOWER modela izračuna referentno stanje tokovima snaga (PF),
+ a zatim se na osnovu tog stanja generišu mjerenja.
+ Ta mjerenja se zatim koriste u WLS modelu estimacije stanja.
+\end_layout
+
+\begin_layout Standard
+U trenutnoj implementaciji PF dio se računa u C++ kodu plugina,
+ dok se WLS model zapisuje u 
+\family typewriter
+.dmodl
+\family default
+ i rješava kroz dTwin/modelSolver.
+ Time se izbjegava raniji problem nestabilnog submodela u 
+\family typewriter
+.dmodl
+\family default
+ fajlu,
+ a zadržava se glavna poenta projekta:
+ dTwin plugin automatski generiše model estimacije stanja u kompleksnim koordinatama.
+\end_layout
+
+\begin_layout Standard
+
+\end_layout
+
+\begin_layout Chapter
+Teorijska pozadina
+\end_layout
+
+\begin_layout Standard
+
+\end_layout
+
+\begin_layout Section
+Tokovi snaga
+\end_layout
+
+\begin_layout Standard
+Problem tokova snaga predstavlja proračun napona čvorova mreže pri poznatim snagama potrošačkih čvorova,
+ poznatim aktivnim snagama i zadanim modulima napona generatorskih čvorova,
+ te poznatom modulu i uglu napona slack čvora.
+ U predavanjima 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "PFpred"
+literal "false"
+
+\end_inset
+
+ o tokovima snaga čvorovi se klasifikuju kao:
+ 
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Argument 1
+status collapsed
+
+\begin_layout Plain Layout
+leftmargin=1.2cm
+\end_layout
+
+\end_inset
+
+
+\series bold
+PQ čvorovi
+\series default
+,
+ za koje su poznate aktivna i reaktivna snaga,
+ a nepoznati modul i ugao napona,
+ 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+PV čvorovi
+\series default
+,
+ za koje su poznati aktivna snaga i modul napona,
+ a nepoznati reaktivna snaga i ugao,
+ 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+slack čvor
+\series default
+,
+ za koji su poznati modul i ugao napona,
+ a njegova snaga se računa nakon proračuna.
+ 
+\end_layout
+
+\begin_layout Standard
+Za čvor 
+\begin_inset Formula $i$
+\end_inset
+
+ kompleksna struja injekcije može se zapisati kao
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+I_{i}=\sum^{n}_{k=1}Y_{ik}u_{k},\label{struja_injekcije}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+gdje je 
+\begin_inset Formula $Y$
+\end_inset
+
+ matrica admitansi,
+ a 
+\begin_inset Formula $u_{k}$
+\end_inset
+
+ kompleksni napon čvora 
+\begin_inset Formula $k$
+\end_inset
+
+.
+ Kompleksna snaga injekcije je
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+S_{i}=u_{i}\overline{I_{i}}=u_{i}\overline{\sum^{n}_{k=1}Y_{ik}u_{k}}.\label{snaga_injekcije}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Ovaj zapis je prirodan u kompleksnom domenu i direktno se koristi i u proračunu tokova snaga i u generisanju WLS jednačina.
+\end_layout
+
+\begin_layout Section
+Estimacija stanja
+\end_layout
+
+\begin_layout Standard
+Estimacija stanja procjenjuje vektor stanja sistema na osnovu mjerenja.
+ Ako je 
+\begin_inset Formula $z$
+\end_inset
+
+ vektor mjerenja,
+ a 
+\begin_inset Formula $h(x)$
+\end_inset
+
+ vektor funkcija mjerenja,
+ osnovni model je 
+\begin_inset Formula 
+\[
+z=h(x)+e,
+\]
+
+\end_inset
+
+gdje je 
+\begin_inset Formula $e$
+\end_inset
+
+ vektor grešaka mjerenja.
+ U WLS formulaciji traži se stanje koje minimizira težinsku sumu kvadrata reziduala:
+ 
+\begin_inset Formula 
+\[
+J(x)=\left[z-h(x)\right]^{T}W\left[z-h(x)\right],
+\]
+
+\end_inset
+
+gdje je 
+\begin_inset Formula $W$
+\end_inset
+
+ dijagonalna matrica težina 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "SEpred"
+literal "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Sistem estimacije je najčešće predimenzionisan,
+ tj.
+ broj mjerenja je veći od broja nepoznatih.
+ Upravo redundantnost mjerenja omogućava filtriranje šuma i robusniju procjenu stanja.
+\end_layout
+
+\begin_layout Section
+Kompleksne varijable i Wirtingerov račun
+\end_layout
+
+\begin_layout Standard
+U Wirtingerovom računu se kompleksna varijabla 
+\begin_inset Formula $x$
+\end_inset
+
+ i njen konjugat 
+\begin_inset Formula $\overline{x}$
+\end_inset
+
+ tretiraju kao formalno nezavisne varijable.
+\end_layout
+
+\begin_layout Standard
+Za estimaciju stanja vektor stanja je vektor kompleksnih napona čvorova:
+ 
+\begin_inset Formula 
+\[
+x=\begin{bmatrix}x_{1} & x_{2} & \cdots & x_{n}\end{bmatrix}^{T}.
+\]
+
+\end_inset
+
+Linearizacija funkcija mjerenja vrši se po 
+\begin_inset Formula $x$
+\end_inset
+
+ i 
+\begin_inset Formula $\overline{x}$
+\end_inset
+
+:
+ 
+\begin_inset Formula 
+\[
+h(x^{\star},\overline{x}^{\star})+H\begin{bmatrix}\Delta x\\
+\Delta\overline{x}
+\end{bmatrix}\approx z
+\]
+
+\end_inset
+
+Matrica 
+\begin_inset Formula $H$
+\end_inset
+
+ sadrži Jakobijan i konjugovani Jakobijan.
+ Kompleksna Gauss-Newton korekcija dobija se iz sistema 
+\begin_inset Formula 
+\[
+G\begin{bmatrix}\Delta x\\
+\Delta\overline{x}
+\end{bmatrix}=\beta,\;G=H^{T}WH,\;\beta=H^{T}Wr,
+\]
+
+\end_inset
+
+gdje je 
+\begin_inset Formula $r=z-h(u,\overline{u})$
+\end_inset
+
+ rezidual mjerenja.
+ Bitno je da se u ovoj formulaciji koristi transponovanje,
+ a ne Hermitsko transponovanje,
+ što je jedna od karakteristika algoritma iz rada.
+\end_layout
+
+\begin_layout Section
+Hibridna mjerenja:
+ SCADA i PMU
+\end_layout
+
+\begin_layout Standard
+Rad opisuje hibridni estimator koji može direktno koristiti i SCADA i PMU mjerenja.
+ U projektu su obuhvaćene sljedeće grupe mjerenja:
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Argument 1
+status collapsed
+
+\begin_layout Plain Layout
+leftmargin=1.2cm
+\end_layout
+
+\end_inset
+
+moduli napona čvorova,
+ 
+\end_layout
+
+\begin_layout Itemize
+kompleksne injekcije snage u čvorovima,
+ 
+\end_layout
+
+\begin_layout Itemize
+kompleksni tokovi snage po granama,
+ 
+\end_layout
+
+\begin_layout Itemize
+PMU fazori napona,
+ 
+\end_layout
+
+\begin_layout Itemize
+PMU fazori struja po granama,
+ 
+\end_layout
+
+\begin_layout Itemize
+pseudo-mjerenja nulte injekcije.
+ 
+\end_layout
+
+\begin_layout Standard
+U radu su za testiranja navedene standardne devijacije mjerenja:
+ SCADA naponi 
+\begin_inset Formula $0.2\%$
+\end_inset
+
+,
+ SCADA injekcije i tokovi snage 
+\begin_inset Formula $2\%$
+\end_inset
+
+,
+ PMU naponi 
+\begin_inset Formula $0.02\%$
+\end_inset
+
+,
+ PMU struje 
+\begin_inset Formula $0.03\%$
+\end_inset
+
+ i PMU fazni uglovi 
+\begin_inset Formula $0.01^{\circ}$
+\end_inset
+
+.
+ U konfiguraciji plugina su devijacije i težine izdvojene kao posebni parametri,
+ jer devijacije služe za generisanje sintetičkog šuma,
+ dok težine ulaze u WLS funkciju cilja.
+\end_layout
+
+\begin_layout Standard
+
+\end_layout
+
+\begin_layout Chapter
+Opis implementacije plugina
+\end_layout
+
+\begin_layout Standard
+
+\end_layout
+
+\begin_layout Section
+Struktura projekta
+\end_layout
+
+\begin_layout Standard
+Plugin je implementiran u folderu 
+\family typewriter
+SEPlugin
+\family default
+.
+ Najvažniji fajlovi su:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Tabular
+<lyxtabular version="3" rows="7" columns="2">
+<features booktabs="true" tabularvalignment="middle">
+<column alignment="none" valignment="top" special="@{}p{0.32\textwidth}">
+<column alignment="none" valignment="top" special="p{0.58\textwidth}@{}">
+<row>
+<cell alignment="none" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Fajl
+\series default
+ 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="none" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Uloga
+\series default
+ 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="none" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+src/SEPlugin.cpp
+\family default
+ 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="none" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Glavna implementacija parsiranja,
+ PF proračuna,
+ generisanja mjerenja i 
+\family typewriter
+.dmodl
+\family default
+ modela.
+ 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="none" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+src/SEPlugin.h
+\family default
+ 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="none" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Definicija opcija i interfejs funkcije 
+\family typewriter
+createModel
+\family default
+.
+ 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="none" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+src/ViewConv.h
+\family default
+ 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="none" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+GUI dio za izbor ulaznog i izlaznog fajla,
+ prikaz informacija i progress bar.
+ 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="none" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+src/ViewOptions.h
+\family default
+ 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="none" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+GUI opcije:
+ broj iteracija,
+ tolerancija,
+ težine i devijacije mjerenja.
+ 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="none" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+config.xml
+\family default
+ 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="none" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Konfiguracija PF i SE dijela,
+ uključujući mjerenja,
+ težine i devijacije.
+ 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="none" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+SEPlugin.cmake
+\family default
+ 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="none" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+CMake konfiguracija plugina i linkanje natID biblioteka.
+ 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Osnovna struktura projekta
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Korištenje natID biblioteka
+\end_layout
+
+\begin_layout Standard
+U projektu se eksplicitno uključuju natID biblioteke za guste i rijetke matrice:
+\end_layout
+
+\begin_layout Standard
+\begin_inset listings
+lstparams "style=cppstyle,caption={Uključivanje natID dense i sparse biblioteka}"
+inline false
+status open
+
+\begin_layout Plain Layout
+#include <dense/Matrix.h>
+\end_layout
+
+\begin_layout Plain Layout
+#include <dense/DiagMatrix.h>
+\end_layout
+
+\begin_layout Plain Layout
+#include <sparse/IMatrix.h>
+\end_layout
+
+\begin_layout Plain Layout
+#include <sparse/ISolver.h>
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+CMake konfiguracija uključuje i linka 
+\family typewriter
+MatrixLib.cmake
+\family default
+,
+ zajedno sa natGUI bibliotekom:
+\end_layout
+
+\begin_layout Standard
+\begin_inset listings
+lstparams "style=cppstyle,caption={Relevantan dio CMake konfiguracije}"
+inline false
+status open
+
+\begin_layout Plain Layout
+include(${NATID_SDK_ROOT}/DevEnv/natGUI.cmake)
+\end_layout
+
+\begin_layout Plain Layout
+include(${NATID_SDK_ROOT}/DevEnv/DataProvider.cmake)
+\end_layout
+
+\begin_layout Plain Layout
+include(${NATID_SDK_ROOT}/DevEnv/MatrixLib.cmake)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Time je ispoštovan zahtjev da se projekt oslanja na natID okruženje i njegove numeričke biblioteke.
+ Za manje linearne sisteme koristi se gusti pristup,
+ dok se za veće sisteme koristi sparse solver.
+\end_layout
+
+\begin_layout Section
+Parsiranje MATPOWER fajla
+\end_layout
+
+\begin_layout Standard
+Plugin čita MATPOWER 
+\family typewriter
+.m
+\family default
+ fajl kao tekst i prepoznaje osnovne blokove:
+ 
+\begin_inset Formula 
+\[
+\texttt{mpc.baseMVA},\quad\texttt{mpc.bus},\quad\texttt{mpc.gen},\quad\texttt{mpc.branch}.
+\]
+
+\end_inset
+
+Implementiran je interni parser izraza.
+ Nakon parsiranja formiraju se interne strukture busova,
+ generatora i grana.
+\end_layout
+
+\begin_layout Section
+Izgradnja mrežnog modela
+\end_layout
+
+\begin_layout Standard
+Za svaku aktivnu granu formira se 
+\begin_inset Formula $\Pi$
+\end_inset
+
+ model.
+ Ako grana ima transformator ili fazni pomak,
+ koristi se kompleksni odnos 
+\begin_inset Formula 
+\[
+a=\tau e^{j\theta}.
+\]
+
+\end_inset
+
+Elementi primitive grane su:
+ 
+\begin_inset Formula 
+\[
+y_{ff}=\frac{y+jb/2}{a\overline{a}},\;y_{ft}=-\frac{y}{\overline{a}},\;y_{tf}=-\frac{y}{a},\;y_{tt}=y+jb/2.
+\]
+
+\end_inset
+
+Ovi parametri se koriste i pri formiranju matrice admitansi i pri generisanju mjerenja tokova snaga i PMU struja.
+\end_layout
+
+\begin_layout Section
+Power flow u C++ kodu
+\end_layout
+
+\begin_layout Standard
+Prije generisanja mjerenja,
+ plugin rješava tokove snaga Newton-Raphson metodom u kompleksnim koordinatama.
+ PF dio razlikuje PQ,
+ PV i slack čvorove.
+ Za ne-slack čvorove formira se sistem korekcija po kompleksnim naponima i njihovim konjugatima.
+\end_layout
+
+\begin_layout Standard
+Za rješavanje linearnog Newtonovog sistema koristi se funkcija 
+\family typewriter
+solveNewtonLinearSystem
+\family default
+.
+ U implementaciji postoji granica:
+\end_layout
+
+\begin_layout Standard
+\begin_inset listings
+lstparams "style=cppstyle,caption={Izbor dense ili sparse rješavača}"
+inline false
+status open
+
+\begin_layout Plain Layout
+constexpr int denseLimit = 900;
+\end_layout
+
+\begin_layout Plain Layout
+if (n <= denseLimit)
+\end_layout
+
+\begin_layout Plain Layout
+    return solveDenseComplex(n,
+ entries,
+ rhs,
+ x,
+ err);
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+return solveSparseComplex(n,
+ triplets,
+ rhs,
+ x,
+ err);
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Za veće sisteme koristi se sparse reprezentacija i 
+\family typewriter
+sparse::CmplxSolver
+\family default
+.
+ Ovo je posebno važno za velike MATPOWER mreže,
+ gdje je matrica rijetka i gdje gusti pristup ne bi bio efikasan.
+\end_layout
+
+\begin_layout Section
+Generisanje SCADA i PMU mjerenja
+\end_layout
+
+\begin_layout Standard
+Nakon konvergencije PF proračuna,
+ plugin izračunava sintetička mjerenja.
+ Selekcija mjernih mjesta obuhvata:
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Argument 1
+status collapsed
+
+\begin_layout Plain Layout
+leftmargin=1.2cm
+\end_layout
+
+\end_inset
+
+skup busova sa mjerenjem modula napona,
+ 
+\end_layout
+
+\begin_layout Itemize
+skup PQ/PV busova sa mjerenjem injekcije snage,
+ 
+\end_layout
+
+\begin_layout Itemize
+skup grana sa mjerenjem toka snage,
+ 
+\end_layout
+
+\begin_layout Itemize
+skup PMU naponskih fazora,
+ 
+\end_layout
+
+\begin_layout Itemize
+skup PMU strujnih fazora.
+ 
+\end_layout
+
+\begin_layout Standard
+Mjerenja se računaju iz PF rješenja.
+ Ako je opcija 
+\family typewriter
+includeNoise=true
+\family default
+,
+ dodaje se Gaussov šum.
+ U kodu su devijacije odvojene od WLS težina.
+ Devijacije služe za simulaciju mjerne greške,
+ dok su 
+\family typewriter
+weightFactors
+\family default
+ relativne težine u WLS modelu.
+\end_layout
+
+\begin_layout Section
+Formiranje dmodl WLS modela
+\end_layout
+
+\begin_layout Standard
+Izlazni model ima oblik:
+\end_layout
+
+\begin_layout Standard
+\begin_inset listings
+lstparams "style=dmodlstyle,caption={Osnovna struktura generisanog WLS modela}"
+inline false
+status open
+
+\begin_layout Plain Layout
+Header:
+\end_layout
+
+\begin_layout Plain Layout
+    maxIter = ...
+\end_layout
+
+\begin_layout Plain Layout
+    report = Solved
+\end_layout
+
+\begin_layout Plain Layout
+end
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+Model [type=WLS domain=cmplx reInit=true eps=...
+ maxIter=...
+ name="SE Model"]:
+\end_layout
+
+\begin_layout Plain Layout
+Vars:
+\end_layout
+
+\begin_layout Plain Layout
+    v_1 = ...
+\end_layout
+
+\begin_layout Plain Layout
+    v_2 = ...
+\end_layout
+
+\begin_layout Plain Layout
+Params:
+\end_layout
+
+\begin_layout Plain Layout
+    w_v = ...
+\end_layout
+
+\begin_layout Plain Layout
+    w_inj = ...
+\end_layout
+
+\begin_layout Plain Layout
+    w_br = ...
+\end_layout
+
+\begin_layout Plain Layout
+    w_pmu_v = ...
+\end_layout
+
+\begin_layout Plain Layout
+    w_pmu_i = ...
+\end_layout
+
+\begin_layout Plain Layout
+WLSEs:
+\end_layout
+
+\begin_layout Plain Layout
+    ...
+\end_layout
+
+\begin_layout Plain Layout
+end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Za kompleksnu injekciju snage u PQ čvoru generiše se par jednačina:
+\end_layout
+
+\begin_layout Standard
+\begin_inset listings
+lstparams "style=dmodlstyle,caption={WLS jednačine za kompleksnu injekciju snage}"
+inline false
+status open
+
+\begin_layout Plain Layout
+[w=w_inj] v_i * conj(sum_i) = S_i_meas
+\end_layout
+
+\begin_layout Plain Layout
+[w=w_inj] conj(v_i) * (sum_i) = conj(S_i_meas)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Za PMU naponska mjerenja koristi se direktno mjerenje fazora:
+\end_layout
+
+\begin_layout Standard
+\begin_inset listings
+lstparams "style=dmodlstyle,caption={WLS jednačine za PMU napon}"
+inline false
+status open
+
+\begin_layout Plain Layout
+[w=w_pmu_v] v_i = v_i_pmu
+\end_layout
+
+\begin_layout Plain Layout
+[w=w_pmu_v] conj(v_i) = conj(v_i_pmu)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Za PMU strujna mjerenja koristi se model struje grane:
+ 
+\begin_inset Formula 
+\[
+i_{ij}=y^{br}_{ff}u_{i}+y^{br}_{ft}u_{j}.
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset listings
+lstparams "style=dmodlstyle,caption={WLS jednačine za PMU struju grane}"
+inline false
+status open
+
+\begin_layout Plain Layout
+[w=w_pmu_i] ybr_i_j_ff * v_i + ybr_i_j_ft * v_j = i_i_j_pmu
+\end_layout
+
+\begin_layout Plain Layout
+[w=w_pmu_i] conj(ybr_i_j_ff * v_i + ybr_i_j_ft * v_j) = conj(i_i_j_pmu)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Kompleksna mjerenja se predstavljaju zajedno sa svojim konjugovanim parom,
+ dok se realna mjerenja zapisuju kao realne funkcije kompleksnog napona i konjugata.
+\end_layout
+
+\begin_layout Standard
+
+\end_layout
+
+\begin_layout Chapter
+Korisnički interfejs
+\end_layout
+
+\begin_layout Standard
+
+\end_layout
+
+\begin_layout Section
+Glavni prozor plugina
+\end_layout
+
+\begin_layout Standard
+Plugin implementira 
+\family typewriter
+sc::IPlugin
+\family default
+ interfejs i u dTwin okruženju se prikazuje pod nazivom 
+\family typewriter
+Complex SE Plugin
+\family default
+.
+ GUI je organizovan kroz tabove.
+ Tab za konverziju omogućava (Slika conv):
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Argument 1
+status collapsed
+
+\begin_layout Plain Layout
+leftmargin=1.2cm
+\end_layout
+
+\end_inset
+
+izbor ulaznog MATPOWER 
+\family typewriter
+.m
+\family default
+ fajla,
+ 
+\end_layout
+
+\begin_layout Itemize
+izbor izlaznog 
+\family typewriter
+.dmodl
+\family default
+ fajla,
+ 
+\end_layout
+
+\begin_layout Itemize
+prikaz osnovnih informacija o mreži preko dugmeta 
+\family typewriter
+Info
+\family default
+,
+ 
+\end_layout
+
+\begin_layout Itemize
+pokretanje konverzije preko dugmeta 
+\family typewriter
+Convert
+\family default
+,
+ 
+\end_layout
+
+\begin_layout Itemize
+prikaz statusa i progress bara.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename ../../../Downloads/ComplexSE_Izvjestaj/images/ConverterPrikaz.png
+	width 85text%
+
+\end_inset
+
+ 
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Glavni prozor plugina
+\end_layout
+
+\end_inset
+
+ 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Progress bar
+\end_layout
+
+\begin_layout Standard
+Konverzija se izvršava u posebnom threadu kako GUI ne bi blokirao.
+ Progress bar se ažurira preko 
+\family typewriter
+gui::thread::asyncExecInMainThread
+\family default
+,
+ jer GUI kontrole treba mijenjati iz glavnog threada.
+ Progress se javlja u fazama:
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Argument 1
+status collapsed
+
+\begin_layout Plain Layout
+leftmargin=1.2cm
+\end_layout
+
+\end_inset
+
+učitavanje konfiguracije,
+ 
+\end_layout
+
+\begin_layout Itemize
+parsiranje MATPOWER fajla,
+ 
+\end_layout
+
+\begin_layout Itemize
+izgradnja mrežnog modela,
+ 
+\end_layout
+
+\begin_layout Itemize
+PF iteracije,
+ 
+\end_layout
+
+\begin_layout Itemize
+selekcija mjerenja,
+ 
+\end_layout
+
+\begin_layout Itemize
+generisanje i zapis 
+\family typewriter
+.dmodl
+\family default
+ fajla.
+ 
+\end_layout
+
+\begin_layout Section
+Tab Options
+\end_layout
+
+\begin_layout Standard
+Omogućava podešavanje parametara SE modela:
+ broj iteracija,
+ tolerancija,
+ standardne devijacije i težine za sve tri vrste SCADA mjerenja,
+ kao i omjeri pokrivenosti mjerenjima.
+ (Slika options).
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename ../../../Downloads/ComplexSE_Izvjestaj/images/options.png
+	width 85text%
+
+\end_inset
+
+ 
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Options tab plguina
+\end_layout
+
+\end_inset
+
+ 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\end_layout
+
+\begin_layout Chapter
+Testiranje i rezultati
+\end_layout
+
+\begin_layout Standard
+
+\end_layout
+
+\begin_layout Section
+Test mreže
+\end_layout
+
+\begin_layout Standard
+Plugin je razvijan i testiran na MATPOWER slučajevima različitih veličina.
+ Posebno su korišteni manji IEEE slučajevi za provjeru sintakse i stabilnosti,
+ srednji sistemi za provjeru konvergencije,
+ te veći sistemi za provjeru sparse pristupa i performansi.
+ Tipični testovi uključuju:
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Argument 1
+status collapsed
+
+\begin_layout Plain Layout
+leftmargin=1.2cm
+\end_layout
+
+\end_inset
+
+
+\family typewriter
+case5
+\family default
+,
+ 
+\end_layout
+
+\begin_layout Itemize
+
+\family typewriter
+case9
+\family default
+,
+ 
+\end_layout
+
+\begin_layout Itemize
+
+\family typewriter
+case14
+\family default
+,
+ 
+\end_layout
+
+\begin_layout Itemize
+
+\family typewriter
+case69
+\family default
+,
+ 
+\end_layout
+
+\begin_layout Itemize
+
+\family typewriter
+case118
+\family default
+,
+ 
+\end_layout
+
+\begin_layout Itemize
+
+\family typewriter
+case300
+\family default
+,
+ 
+\end_layout
+
+\begin_layout Itemize
+
+\family typewriter
+case9241pegase
+\family default
+.
+ 
+\end_layout
+
+\begin_layout Section
+Kriteriji uspješnosti
+\end_layout
+
+\begin_layout Standard
+Kao osnovni kriteriji uspješnosti korišteni su:
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Argument 1
+status collapsed
+
+\begin_layout Plain Layout
+leftmargin=1.2cm
+\end_layout
+
+\end_inset
+
+uspješno učitavanje MATPOWER fajla,
+ 
+\end_layout
+
+\begin_layout Itemize
+konvergencija PF proračuna,
+ 
+\end_layout
+
+\begin_layout Itemize
+uspješno generisanje 
+\family typewriter
+.dmodl
+\family default
+ fajla,
+ 
+\end_layout
+
+\begin_layout Itemize
+uspješno učitavanje generisanog modela u dTwin,
+ 
+\end_layout
+
+\begin_layout Itemize
+stabilnost pri više uzastopnih konverzija u istom prozoru,
+ 
+\end_layout
+
+\begin_layout Itemize
+odsustvo sintaksnih grešaka u WLS sekciji,
+ 
+\end_layout
+
+\begin_layout Itemize
+rad na većim mrežama bez pada aplikacije.
+ 
+\end_layout
+
+\begin_layout Section
+Poređenje sa MATPOWER rješenjem
+\end_layout
+
+\begin_layout Standard
+MATPOWER funkcija 
+\family typewriter
+runpf
+\family default
+ može se koristiti kao referenca za tokove snaga.
+ Važno je naglasiti da 
+\family typewriter
+runpf
+\family default
+ ne rješava estimaciju stanja,
+ nego daje referentno stanje mreže,
+ tj.
+ napone,
+ uglove,
+ tokove snaga i gubitke.
+ U ovom projektu to referentno stanje ima dvije uloge:
+\end_layout
+
+\begin_layout Enumerate
+\begin_inset Argument 1
+status collapsed
+
+\begin_layout Plain Layout
+leftmargin=1.2cm
+\end_layout
+
+\end_inset
+
+provjeru tačnosti internog PF proračuna plugina,
+ 
+\end_layout
+
+\begin_layout Enumerate
+osnovu za generisanje sintetičkih mjerenja za SE.
+ 
+\end_layout
+
+\begin_layout Standard
+Zbog toga se rezultati estimacije ne porede direktno sa MATPOWER 
+\family typewriter
+runpf
+\family default
+ kao istim algoritmom,
+ nego se porede procijenjeni naponi sa referentnim PF stanjem iz kojeg su mjerenja generisana.
+\end_layout
+
+\begin_layout Section
+Numerički rezultati
+\end_layout
+
+\begin_layout Standard
+U tabeli tab:rezultati prikazani su rezultati testiranja plugina na odabranim MATPOWER mrežama.
+ Za svaku mrežu provjereno je da li se ulazni 
+\family typewriter
+.m
+\family default
+ fajl ispravno parsira,
+ da li C++ proračun tokova snaga konvergira,
+ te da li se generisani 
+\family typewriter
+.dmodl
+\family default
+ model može učitati i riješiti u dTwin okruženju.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+
+\size small
+\begin_inset Tabular
+<lyxtabular version="3" rows="6" columns="5">
+<features booktabs="true" tabularvalignment="middle">
+<column alignment="none" valignment="top" special="@{}l">
+<column alignment="right" valignment="top">
+<column alignment="right" valignment="top">
+<column alignment="right" valignment="top">
+<column alignment="none" valignment="top" special="r@{}">
+<row>
+<cell alignment="none" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\size small
+Mreža
+\series default
+ 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="right" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\size small
+Čvorovi
+\series default
+ 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="right" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\size small
+Grane
+\series default
+ 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="right" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\size small
+SE iter.
+
+\series default
+ 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="none" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\size small
+Status
+\series default
+ 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="none" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+\size small
+case5
+\family default
+ 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="right" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size small
+5 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="right" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size small
+6 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="right" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size small
+2 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="none" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size small
+uspješno 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="none" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+\size small
+case14
+\family default
+ 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="right" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size small
+14 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="right" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size small
+20 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="right" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size small
+2 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="none" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size small
+uspješno 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="none" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+\size small
+case118
+\family default
+ 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="right" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size small
+118 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="right" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size small
+186 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="right" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size small
+3 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="none" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size small
+uspješno 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="none" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+\size small
+case300
+\family default
+ 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="right" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size small
+300 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="right" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size small
+411 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="right" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size small
+3 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="none" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size small
+uspješno 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="none" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+\size small
+case9241pegase
+\family default
+ 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="right" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size small
+9241 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="right" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size small
+16049 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="right" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size small
+3 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="none" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size small
+uspješno 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Rezultati testiranja plugina na MATPOWER mrežama
+\end_layout
+
+\end_inset
+
+ 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Posebno je značajno testiranje na mreži 
+\family typewriter
+case9241pegase
+\family default
+,
+ jer ona sadrži više hiljada čvorova i predstavlja znatno zahtjevniji slučaj od standardnih IEEE test mreža.
+ Uspješno generisanje i učitavanje modela za ovu mrežu pokazuje da implementacija nije ograničena samo na male demonstracione sisteme,
+ nego da je prilagođena i većim rijetkim mrežama.
+ To je u skladu sa pristupom iz rada 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "dzafic2018hybrid"
+literal "false"
+
+\end_inset
+
+,
+ gdje se naglašava važnost efikasne obrade velikih sistema i direktnog uključivanja PMU mjerenja.
+\end_layout
+
+\begin_layout Standard
+Na slici moja_slika prikazan je primjer generisanog 
+\family typewriter
+.dmodl
+\family default
+ modela učitanog u dTwin okruženje.
+ Nakon pokretanja rješavanja,
+ u donjem dijelu prozora prikazuje se 
+\family typewriter
+Res
+\family default
+ tabela sa rezultatima.
+ U toj tabeli moguće je vidjeti broj iteracija do konvergencije,
+ vrijednost kriterija konvergencije i izlazne parametre modela.
+ Na taj način se provjerava da je generisani WLS model sintaksno ispravan,
+ da ga modelSolver može inicijalizirati i da estimacija stanja konvergira bez grešaka.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename ../../../Downloads/ComplexSE_Izvjestaj/images/case5.png
+	width 90text%
+
+\end_inset
+
+ 
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Izgled dTwin okruženja sa učitanim i riješenim modelom
+\end_layout
+
+\end_inset
+
+ 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\end_layout
+
+\begin_layout Chapter
+Zaključak
+\end_layout
+
+\begin_layout Standard
+
+\end_layout
+
+\begin_layout Standard
+U okviru projekta implementiran je kompletan lanac konverzije od MATPOWER modela mreže do WLS modela za estimaciju stanja u kompleksnim koordinatama.
+ Plugin učitava podatke o mreži,
+ formira interni model admitansi,
+ rješava tokove snaga u C++ kodu,
+ generiše sintetička SCADA i PMU mjerenja,
+ te na osnovu njih formira 
+\family typewriter
+.dmodl
+\family default
+ model koji se može direktno koristiti u dTwin/modelSolver okruženju.
+\end_layout
+
+\begin_layout Standard
+Najvažniji dio implementacije je činjenica da se estimacija stanja formuliše u kompleksnom domenu.
+ Umjesto prelaska na polarne ili pravougaone realne koordinate,
+ stanje sistema se opisuje kompleksnim fazorima napona.
+ Korištenjem formalizma Wirtingerovog računa moguće je zapisati WLS problem preko napona i njihovih konjugata,
+ što omogućava prirodniji zapis mjernih funkcija za snage,
+ napone i struje.
+ Ovaj pristup je posebno pogodan za hibridnu estimaciju stanja,
+ jer se PMU fazorska mjerenja napona i struja mogu uključiti direktno,
+ bez dodatnog proširenja vektora stanja.
+\end_layout
+
+\begin_layout Standard
+Implementacija je usklađena sa zahtjevima projekta:
+ grafički interfejs je realizovan kroz natGUI,
+ numerički dio koristi natID dense i sparse matrix infrastrukturu,
+ projekat je konfigurisan pomoću CMake-a.
+ Sparse pristup je posebno važan za veće mreže,
+ jer su matrice elektroenergetskih sistema prirodno rijetke.
+\end_layout
+
+\begin_layout Standard
+Testiranjem na MATPOWER slučajevima različitih veličina potvrđeno je da plugin može generisati modele za male,
+ srednje i velike mreže.
+ Time je ostvarena osnovna funkcionalnost plugina:
+ automatska priprema WLS modela estimacije stanja u kompleksnim koordinatama iz standardnog MATPOWER ulaza.
+\end_layout
+
+\begin_layout Standard
+Mogući pravci daljeg razvoja uključuju detaljniji prikaz numeričkih rezultata u samom GUI-u,
+ automatsko poređenje procijenjenog stanja sa MATPOWER referentnim PF rješenjem,
+ dodatnu obradu loših podataka i proširenje vizuelnog prikaza rezultata kroz OpenDraw/dTwin grafike.
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "wirtinger1927"
+literal "false"
+
+\end_inset
+
+ W.
+ Wirtinger,
+ Zur formalen Theorie der Funktionen von mehr komplexen veranderlichen,
+ 
+\emph on
+Mathematische Annalen
+\emph default
+,
+ vol.
+ 97.
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "dzafic2018hybrid"
+literal "false"
+
+\end_inset
+
+ I.
+ Džafić,
+ R.
+ A.
+ Jabr,
+ and T.
+ Hrnjić,
+ 
+\begin_inset Quotes eld
+\end_inset
+
+Hybrid state estimation in complex variables,
+\begin_inset Quotes prd
+\end_inset
+
+ 
+\emph on
+IEEE Transactions on Power Systems
+\emph default
+,
+ vol.
+ 33.
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "PFpred"
+literal "false"
+
+\end_inset
+
+ I.
+ Džafić,
+ Tokovi snaga,
+ predavanje u okviru predmeta 
+\emph on
+Strukture i režimi rada elektroenergetskih sistema
+\emph default
+,
+ Elektrotehnički fakultet,
+ Univerzitet u Sarajevu,
+ 2025/26.
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "SEpred"
+literal "false"
+
+\end_inset
+
+ I.
+ Džafić,
+ 
+\emph on
+Estimacija stanja
+\emph default
+,
+ predavanje u okviru predmeta Strukture i režimi rada elektroenergetskih sistema,
+ Elektrotehnički fakultet,
+ Univerzitet u Sarajevu,
+ 2025/26.
+\end_layout
+
+\end_body
+\end_document

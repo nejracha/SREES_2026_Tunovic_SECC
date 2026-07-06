@@ -1,0 +1,32 @@
+#pragma once
+#include <gui/StandardTabView.h>
+#include "ViewConv.h"
+#include "ViewOptions.h"
+
+class TabView : public gui::StandardTabView
+{
+protected:
+    ViewConv    _v1;
+    ViewOptions _v2;
+
+    TabView() = delete;
+
+public:
+    TabView(sc::IPlugin* pIPlugin, const sc::IPlugin::CallBack& onComplete)
+    : _v1(pIPlugin, onComplete)
+    {
+        _v1.setOptions(&_v2);
+        addView(&_v1, "Converter");
+        addView(&_v2, "Options");
+    }
+
+    void setWndID(td::UINT4 wndID)
+    {
+        _v1.setWndID(wndID);
+    }
+
+    td::String getOutFileName() const
+    {
+        return _v1.getOutFileName();
+    }
+};
